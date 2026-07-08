@@ -1,0 +1,33 @@
+name: Reusable Claude Code
+
+on:
+  workflow_call:
+    inputs:
+      max_turns:
+        required: false
+        type: string
+        default: "8"
+      trigger_phrase:
+        required: false
+        type: string
+        default: "@claude"
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN:
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  claude:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          trigger_phrase: ${{ inputs.trigger_phrase }}
+          claude_args: |
+            --max-turns ${{ inputs.max_turns }}
